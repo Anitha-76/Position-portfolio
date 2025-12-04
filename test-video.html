@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        video {
+            width: 100%;
+            max-width: 600px;
+            background: #000;
+            margin: 20px 0;
+        }
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Video Test Page</h1>
+
+    <h2>Week 1 Video</h2>
+    <video controls preload="metadata">
+        <source src="videos/week1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <h2>Week 5 Video</h2>
+    <video controls preload="metadata">
+        <source src="videos/week5.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <h2>Week 6 Video</h2>
+    <video controls preload="metadata">
+        <source src="videos/week6.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <script>
+        // Log if videos fail to load
+        document.querySelectorAll('video').forEach(video => {
+            video.addEventListener('error', function(e) {
+                console.error('Video error:', e);
+                console.error('Video source:', video.querySelector('source').src);
+            });
+
+            video.addEventListener('loadedmetadata', function() {
+                console.log('Video loaded successfully:', video.querySelector('source').src);
+            });
+        });
+    </script>
+</body>
+</html>
