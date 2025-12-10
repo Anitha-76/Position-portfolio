@@ -2467,3 +2467,17 @@ img {
         grid-template-columns: 1fr;
     }
 }
+.hero {
+    padding-top: 140px !important;
+    min-height: 100vh;
+}
+
+/* Additional spacing for hero title specifically */
+.hero h1 {
+    margin-top: 40px !important;
+}
+
+/* Ensure carousel section has proper spacing */
+.carousel-section:first-child {
+    padding-top: 100px !important;
+}
